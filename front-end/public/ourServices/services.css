@@ -1,0 +1,241 @@
+body {
+  padding-top: 126.7px !important;
+}
+
+.golden-text {
+  color: #d4af37;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: calc(100vh - 126.7px);
+  object-fit: cover;
+  z-index: -1;
+}
+
+.hero-section {
+  height: calc(100vh - 126.7px);
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+}
+
+.hero-section .container {
+  height: 100%;
+}
+
+.hero-section .row {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* SERVICES */
+
+/* Main Layout */
+.two-col-layout {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 2rem;
+}
+
+/* Image Column - Completely Fixed */
+.image-side {
+  flex: 2;
+  position: relative;
+  height: 0; /* Collapse container */
+}
+
+.img1 {
+  padding-bottom: 43.5%; /* Default aspect ratio (adjust as needed) */
+}
+.img2 {
+  padding-bottom: 48.8%; /* Default aspect ratio (adjust as needed) */
+}
+.img3 {
+  padding-bottom: 37.5%; /* Default aspect ratio (adjust as needed) */
+}
+
+.column-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 30px); /* 60px total extra */
+  object-fit: cover;
+  border-radius: 4px;
+  transform: translateY(-10px); /* 30px overflow top */
+}
+
+/* Items Column - Perfectly Centered */
+.items-side {
+  flex: 1;
+  padding: 0px 0; /* 30px top/bottom */
+  margin-top: 0px; /* Compensate for image overflow */
+  position: relative;
+  z-index: 1;
+}
+
+/* Expandable Item */
+.expandable-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Header with Hover Effect */
+.item-header {
+  position: relative;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  display: block;
+}
+
+.item-title {
+  position: relative;
+  font-size: 1.1rem;
+  z-index: 2;
+  transition: color 0.2s ease;
+}
+
+/* Underline Animation */
+.hover-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #d4af37;
+  transition: width 0.3s ease-out;
+}
+
+.item-header:hover .hover-underline {
+  width: 100%;
+}
+
+.item-header:hover .item-title {
+  color: #d4af37;
+}
+
+/* Content Area */
+.item-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  background-color: rgba(248, 249, 250, 0.4);
+}
+
+/* Toggle Behavior */
+.expand-toggle {
+  display: none;
+}
+
+/* Show content when checked */
+.expand-toggle:checked ~ .item-content {
+  max-height: 300px;
+}
+
+/* Active state styling */
+.expand-toggle:checked + .item-header .item-title {
+  color: #d4af37;
+}
+
+/* Content Layout */
+.text-cell {
+  padding: 1rem;
+}
+
+.text-cell p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .two-col-layout {
+    flex-direction: column;
+    padding: 0 15px;
+    gap: 1rem;
+  }
+
+  .image-side {
+    width: 100%;
+    height: 300px;
+    position: relative;
+  }
+
+  .expand-toggle:checked ~ .item-content {
+    max-height: 300px;
+  }
+}
+
+/* Reversed Layout */
+.two-col-layout.reversed {
+  flex-direction: row-reverse; /* Only change needed for desktop */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .two-col-layout.reversed {
+    flex-direction: column; /* Same as original on mobile */
+  }
+}
+
+/*BRANDS*/
+
+.brand-carousel-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 0 50px; /* space from left/right wall */
+}
+
+.brand-carousel {
+  display: flex;
+  animation: scroll 20s linear infinite;
+}
+
+.brand-carousel img {
+  flex: 0 0 20%; /* exactly 5 logos in view */
+  max-width: 20%;
+  height: auto;
+  object-fit: contain;
+  padding: 0 50px; /* space between logos */
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-carousel-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, white, transparent);
+}
+
+.brand-carousel-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, white, transparent);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .brand-carousel img {
+    flex: 0 0 33.33%; /* 3 logos visible on tablet/phone */
+    max-width: 33.33%;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-carousel img {
+    flex: 0 0 50%; /* 2 logos visible on very small screens */
+    max-width: 50%;
+  }
+}

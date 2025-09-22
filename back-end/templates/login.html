@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | RenArc Group</title>
+    <link rel="stylesheet" href="../static/login.css" />
+    <style>
+      /* Add this style to ensure proper logo display */
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="logo-section">
+          <!-- Company logo - make sure logo.png has transparent background -->
+          <img src="../static/logo.png" alt="logo" />
+        </div>
+        <h1 class="login-title">Admin Portal</h1>
+        <p class="login-subtitle">Secure access to company resources</p>
+      </div>
+
+      {% if error %}
+      <div style="color: #ff5555; text-align: center; margin-bottom: 10px">
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <form id="loginForm" class="login-form" action="/login" method="POST">
+        <div class="form-group">
+          <label for="username">Admin ID</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            autocomplete="username"
+            required
+            placeholder="Enter your admin ID"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            autocomplete="current-password"
+            required
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <button type="submit" class="login-btn hover-bounce">LOGIN</button>
+
+        <div class="login-links">
+          <a href="#forgot-password">Forgot Password?</a>
+          <a href="#help">Need Help?</a>
+        </div>
+      </form>
+    </div>
+
+    <script src="../static/login.js"></script>
+  </body>
+</html>

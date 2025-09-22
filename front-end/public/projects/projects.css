@@ -1,0 +1,16 @@
+body {
+  padding-top: 125px !important;
+}
+
+.leadership-box {
+  max-width: 1000px; /* increased from 800px */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #f8f9fa; /* or your .navbarbg background */
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.golden-text {
+  color: #d4af37;
+}
