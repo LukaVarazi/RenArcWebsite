@@ -1,8 +1,22 @@
 // Job Application Script
 document.addEventListener("DOMContentLoaded", function () {
-  // Get position from URL parameters
+  // Get position from URL parameters OR from sessionStorage
+  let position = "Project Manager"; // default fallback
+
   const urlParams = new URLSearchParams(window.location.search);
-  const position = urlParams.get("position") || "Project Manager";
+  const urlPosition = urlParams.get("position");
+
+  // Check if we have a stored position from the careers page
+  const storedPosition = sessionStorage.getItem("selectedJobPosition");
+
+  if (urlPosition) {
+    position = decodeURIComponent(urlPosition);
+  } else if (storedPosition) {
+    position = storedPosition;
+    // Clear it after use so it doesn't persist on page refresh
+    sessionStorage.removeItem("selectedJobPosition");
+  }
+
   document.getElementById("position-title").textContent = position;
 
   // Handle file upload display
