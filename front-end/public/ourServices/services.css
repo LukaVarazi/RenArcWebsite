@@ -366,3 +366,91 @@ body {
     transform: none;
   }
 }
+
+/* Very small screens - extra adjustments */
+@media (max-width: 399.98px) {
+  .two-col-layout {
+    gap: 0.5rem;
+    padding: 0 8px;
+  }
+
+  .image-side {
+    margin-bottom: 1rem;
+  }
+
+  /* Adjust image aspect ratios for very small screens */
+  .img1 {
+    padding-bottom: 50%;
+  }
+  .img2 {
+    padding-bottom: 55%;
+  }
+  .img3 {
+    padding-bottom: 45%;
+  }
+
+  /* Ensure overlay shadows are visible */
+  .column-image + div[style*="linear-gradient"] {
+    height: 60% !important;
+  }
+
+  /* Adjust item headers for smaller text */
+  .item-title {
+    font-size: 1rem;
+  }
+
+  .text-cell p {
+    font-size: 0.85rem;
+  }
+
+  /* Ensure expandable content doesn't overflow */
+  .expand-toggle:checked ~ .item-content {
+    max-height: 350px;
+  }
+
+  /* Hero section text and shadow adjustments */
+  .hero-text {
+    padding: 0.75rem;
+  }
+
+  .hero-text h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .hero-text p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .hero-text .custom-divider-gold {
+    margin: 0.75rem 0;
+    width: 35%;
+  }
+
+  /* Ensure hero section follows aspect ratio */
+  .hero-video,
+  .hero-section {
+    aspect-ratio: 9/16;
+    height: auto !important;
+    min-height: 320px;
+    max-height: 100vw;
+  }
+
+  /* Make sure container has proper padding */
+  .hero-section .container {
+    padding-top: 15px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Adjust gradient overlay for better text readability */
+  .hero-section {
+    background: linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.8),
+      rgba(0, 0, 0, 0.2)
+    );
+  }
+}

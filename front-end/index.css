@@ -8,7 +8,7 @@
 }
 
 body {
-  padding-top: 126.7px !important;
+  padding-top: 126.7px !important; /* Adjust for navbar height */
 }
 
 .golden-text {
