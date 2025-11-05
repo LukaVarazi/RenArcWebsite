@@ -307,6 +307,34 @@ body {
   border-top: 1px solid #e9ecef !important;
 }
 
+/* Responsive adjustments for job application */
+@media (max-width: 991.98px) {
+  .application-container {
+    margin: 80px 16px 30px;
+    padding: 24px;
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .application-container {
+    margin: 60px 12px 24px;
+    padding: 16px;
+    max-width: 95%;
+  }
+
+  .progress-steps-container {
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .step-label {
+    white-space: normal;
+    font-size: 0.95rem;
+  }
+}
+
 /* Success Message Styles */
 #success-message {
   animation: fadeIn 0.5s ease-in;
