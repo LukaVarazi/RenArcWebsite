@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -132,7 +132,14 @@
 
     <section id="head" style="position: relative; overflow: hidden">
       <!-- Video Background -->
-      <video autoplay loop muted playsinline class="hero-video">
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        class="hero-video"
+        disablepictureinpicture
+      >
         <source src="images/RenArc_video.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
@@ -185,13 +192,11 @@
         class="hero-section text-white d-flex align-items-center"
         style="
           min-height: 90vh;
-          background: linear-gradient(
-                to left,
-                rgba(0, 0, 0, 0.7),
-                rgba(0, 0, 0, 0)
-              )
+          background:
+            linear-gradient(to left, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0))
               center center / cover no-repeat,
-            url('images/img-banner-home.jpg') center center / cover no-repeat;
+            url(&quot;images/img-banner-home.jpg&quot;) center center / cover
+              no-repeat;
         "
       >
         <div class="container">
